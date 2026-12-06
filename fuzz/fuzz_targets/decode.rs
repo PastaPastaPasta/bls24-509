@@ -1,5 +1,14 @@
-use dashcore_crypto::bls24_509::{Bls24Error, G1_LEN, G1Point, G2_LEN, G2Point};
-use honggfuzz::fuzz;
+//
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
+//
+
+//! Decoding of any bytes as points, and of the encodings around a point of each group.
+
+#![no_main]
+
+use bls24_verify::{Bls24Error, G1Point, G2Point, G1_LEN, G2_LEN};
+use libfuzzer_sys::fuzz_target;
 
 /// The order of both groups, big-endian.
 const ORDER: [u8; 52] = [
@@ -73,20 +82,4 @@ fn do_test(data: &[u8]) {
     }
 }
 
-fn main() {
-    loop {
-        fuzz!(|data| {
-            do_test(data);
-        });
-    }
-}
-
-#[cfg(all(test, fuzzing))]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn duplicate_crash() {
-        do_test(&[0xc0; G1_LEN]);
-    }
-}
+fuzz_target!(|data: &[u8]| do_test(data));
