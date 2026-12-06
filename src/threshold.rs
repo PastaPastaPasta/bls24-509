@@ -1,11 +1,12 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! What anyone can compute from the public values of a threshold scheme: a signature from
 //! signature shares, and a member's public key share from a verification vector.
+
+use alloc::vec::Vec;
 
 use super::curve::Jacobian;
 use super::field::Field;

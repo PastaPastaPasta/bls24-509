@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! The vector suite `bls24-509`, which a reference script in plain integers writes for
@@ -14,9 +13,9 @@
 
 use std::collections::BTreeSet;
 
-use hashes::bitcoin_hashes::hmac::HmacEngine;
-use hashes::bitcoin_hashes::{sha384, HashEngine as _};
-use hashes::{sha256, sha256d};
+use bitcoin_hashes::hmac::HmacEngine;
+use bitcoin_hashes::{sha256, sha256d};
+use bitcoin_hashes::{sha384, HashEngine as _};
 use hex_conservative::DisplayHex;
 use serde_json::Value;
 
@@ -27,23 +26,23 @@ use super::scalar::tests::order;
 use super::tests::{bytes, differential, hash, list};
 use super::*;
 
-const MANIFEST: &str = include_str!("../../tests/data/bls24_509/vectors/MANIFEST.json");
+const MANIFEST: &str = include_str!("../tests/data/vectors/MANIFEST.json");
 
 /// The SHA-256 of `MANIFEST.json` of the frozen suite.
 const MANIFEST_SHA256: &str = "e7d54e5120961304b49433c96fee2a8aaf98f4a96ea23943686ced80f804dd01";
 
 const FILES: [(&str, &str); 7] = [
-    ("curve.json", include_str!("../../tests/data/bls24_509/vectors/curve.json")),
-    ("encoding.json", include_str!("../../tests/data/bls24_509/vectors/encoding.json")),
-    ("hash_to_curve.json", include_str!("../../tests/data/bls24_509/vectors/hash_to_curve.json")),
-    ("keys.json", include_str!("../../tests/data/bls24_509/vectors/keys.json")),
-    ("signatures.json", include_str!("../../tests/data/bls24_509/vectors/signatures.json")),
-    ("aggregation.json", include_str!("../../tests/data/bls24_509/vectors/aggregation.json")),
-    ("threshold.json", include_str!("../../tests/data/bls24_509/vectors/threshold.json")),
+    ("curve.json", include_str!("../tests/data/vectors/curve.json")),
+    ("encoding.json", include_str!("../tests/data/vectors/encoding.json")),
+    ("hash_to_curve.json", include_str!("../tests/data/vectors/hash_to_curve.json")),
+    ("keys.json", include_str!("../tests/data/vectors/keys.json")),
+    ("signatures.json", include_str!("../tests/data/vectors/signatures.json")),
+    ("aggregation.json", include_str!("../tests/data/vectors/aggregation.json")),
+    ("threshold.json", include_str!("../tests/data/vectors/threshold.json")),
 ];
 
 /// The earlier single file, which the manifest lists beside the suite.
-const SINGLE_FILE: &str = include_str!("../../tests/data/bls24_509/bls24_vectors.json");
+const SINGLE_FILE: &str = include_str!("../tests/data/bls24_vectors.json");
 
 /// A JSON value that keeps the order of the keys of an object, as the suite is written.
 #[derive(Clone, Debug, PartialEq)]

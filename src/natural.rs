@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! Natural numbers of any size by the schoolbook methods, for tests that recompute the

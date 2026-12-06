@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! An earlier single file of vectors by the reference script, and what the script
@@ -10,7 +9,7 @@
 //! Two groups of the single file are about secret keys and have no test here:
 //! `secret_keys` and `share_encryption`. Of `messages`, the signatures are verified.
 
-use hashes::sha256d;
+use bitcoin_hashes::sha256d;
 use hex_conservative::DisplayHex;
 use serde_json::Value;
 
@@ -20,9 +19,9 @@ use super::fp::Fp;
 use super::tower::{Fp24, Fp4};
 use super::*;
 
-const VECTORS: &str = include_str!("../../tests/data/bls24_509/bls24_vectors.json");
+const VECTORS: &str = include_str!("../tests/data/bls24_vectors.json");
 
-const DIFFERENTIAL: &str = include_str!("../../tests/data/bls24_509/differential.json");
+const DIFFERENTIAL: &str = include_str!("../tests/data/differential.json");
 
 fn vectors() -> Value {
     let document: Value = serde_json::from_str(VECTORS).expect("the vectors are JSON");

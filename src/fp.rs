@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! The base field of BLS24-509: numbers modulo the 509 bit prime `p`.
@@ -171,12 +170,12 @@ impl SquareRoot for Fp {
 #[cfg(test)]
 pub(super) mod tests {
     use super::*;
-    use crate::bls24_509::hash_to_curve::hash_to_field;
-    use crate::bls24_509::natural::Natural;
-    use crate::bls24_509::SEED_ABS;
+    use crate::hash_to_curve::hash_to_field;
+    use crate::natural::Natural;
+    use crate::SEED_ABS;
 
     /// Returns field elements that depend on nothing but `count`, on every target.
-    pub(in crate::bls24_509) fn sample_elements(count: usize) -> Vec<Fp> {
+    pub(crate) fn sample_elements(count: usize) -> Vec<Fp> {
         (0..count as u64)
             .flat_map(|index| hash_to_field(&index.to_be_bytes(), b"dashcore-crypto tests"))
             .take(count)

@@ -1,13 +1,12 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! Messages as points of G1: `hash_to_curve` of RFC 9380 with `expand_message_xmd` over
 //! SHA-384 and the Shallue-van de Woestijne map, which no RFC suite names for this curve.
 
-use hashes::bitcoin_hashes::{sha384, HashEngine as _};
+use bitcoin_hashes::{sha384, HashEngine as _};
 
 use super::curve::{Affine, Jacobian};
 use super::field::{Field, SquareRoot};
@@ -131,7 +130,7 @@ pub(super) fn hash_to_g1(message: &[u8], dst: &[u8]) -> Affine<Fp> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bls24_509::fp::tests::sample_elements;
+    use crate::fp::tests::sample_elements;
 
     /// Whether RFC 9380, appendix H.1 accepts `z` for a curve with `A = 0`.
     fn is_valid_z(z: Fp) -> bool {

@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! The extension fields of BLS24-509.
@@ -277,17 +276,17 @@ impl Fp24 {
 #[cfg(test)]
 pub(super) mod tests {
     use super::*;
-    use crate::bls24_509::field::SquareRoot;
-    use crate::bls24_509::fp::tests::sample_elements;
-    use crate::bls24_509::fp::MODULUS;
-    use crate::bls24_509::natural::Natural;
+    use crate::field::SquareRoot;
+    use crate::fp::tests::sample_elements;
+    use crate::fp::MODULUS;
+    use crate::natural::Natural;
 
-    pub(in crate::bls24_509) fn sample_fp4(count: usize) -> Vec<Fp4> {
+    pub(crate) fn sample_fp4(count: usize) -> Vec<Fp4> {
         let elements = sample_elements(4 * count);
         elements.as_chunks().0.iter().map(|c| Fp4::from_coefficients(*c)).collect()
     }
 
-    pub(in crate::bls24_509) fn sample_fp24(count: usize) -> Vec<Fp24> {
+    pub(crate) fn sample_fp24(count: usize) -> Vec<Fp24> {
         let elements = sample_fp4(6 * count);
         elements.as_chunks().0.iter().map(|a| Fp24::from_coefficients(*a)).collect()
     }

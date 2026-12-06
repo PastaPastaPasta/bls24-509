@@ -1,11 +1,12 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! The ate pairing of BLS24-509, as far as verification needs it: whether a product of
 //! pairings is one.
+
+use alloc::vec::Vec;
 
 use super::curve::Affine;
 use super::field::{Field, SquareRoot};
@@ -175,13 +176,13 @@ pub(super) fn pairing_product_is_one(pairs: &[(Affine<Fp>, Affine<Fp4>)]) -> boo
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bls24_509::curve::Jacobian;
-    use crate::bls24_509::fp::MODULUS;
-    use crate::bls24_509::g2::tests::sample_twist_points;
-    use crate::bls24_509::natural::Natural;
-    use crate::bls24_509::scalar::tests::order;
-    use crate::bls24_509::tower::tests::sample_fp24;
-    use crate::bls24_509::{G1Point, G2Point, SEED_ABS};
+    use crate::curve::Jacobian;
+    use crate::fp::MODULUS;
+    use crate::g2::tests::sample_twist_points;
+    use crate::natural::Natural;
+    use crate::scalar::tests::order;
+    use crate::tower::tests::sample_fp24;
+    use crate::{G1Point, G2Point, SEED_ABS};
 
     fn pairing(g1: &Affine<Fp>, g2: &Affine<Fp4>) -> Fp24 {
         final_exponentiation(miller_loop(&[(*g1, *g2)]))

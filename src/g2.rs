@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! The group G2: the points of order `r` of the twist `y^2 = x^3 + 1 / v` over `Fp4`.
@@ -244,11 +243,11 @@ pub(super) mod tests {
     use std::sync::LazyLock;
 
     use super::*;
-    use crate::bls24_509::fp::MODULUS;
-    use crate::bls24_509::natural::Natural;
-    use crate::bls24_509::scalar::tests::order;
-    use crate::bls24_509::tower::tests::sample_fp4;
-    use crate::bls24_509::SEED_ABS;
+    use crate::fp::MODULUS;
+    use crate::natural::Natural;
+    use crate::scalar::tests::order;
+    use crate::tower::tests::sample_fp4;
+    use crate::SEED_ABS;
 
     /// The number of points of the twist divided by `r`, from the seed alone.
     ///
@@ -256,7 +255,7 @@ pub(super) mod tests {
     /// of `t`, `(t + 3f) / 2`, `(t - 3f) / 2` and their negatives, where `t` is the trace of
     /// the curve over `Fp4` and `t^2 - 4p^4 = -3f^2`. Only one of the six numbers is a
     /// multiple of `r`, as G2 needs, and takes a point of the twist to infinity.
-    pub(in crate::bls24_509) static COFACTOR: LazyLock<Natural> = LazyLock::new(|| {
+    pub(crate) static COFACTOR: LazyLock<Natural> = LazyLock::new(|| {
         let (p, one, two) = (Natural::from_words(&MODULUS), Natural::from(1), Natural::from(2));
         // The trace over `Fp` is `x + 1`. Over `Fp2` it is `(x + 1)^2 - 2p`, which is
         // negative, and over `Fp4` it is the square of that less `2p^2`.
@@ -294,7 +293,7 @@ pub(super) mod tests {
 
     /// Returns points of the twist, which are outside G2 but by a chance of one in the
     /// cofactor.
-    pub(in crate::bls24_509) fn sample_twist_points(count: usize) -> Vec<Affine<Fp4>> {
+    pub(crate) fn sample_twist_points(count: usize) -> Vec<Affine<Fp4>> {
         // About half of all abscissas have a point.
         sample_fp4(64 * count)
             .into_iter()

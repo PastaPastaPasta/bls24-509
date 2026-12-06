@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! The group G1: the points of order `r` of `y^2 = x^3 + 1` over the base field.
@@ -158,11 +157,11 @@ impl G1Point {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bls24_509::fp::tests::sample_elements;
-    use crate::bls24_509::hash_to_curve::map_to_curve;
-    use crate::bls24_509::natural::Natural;
-    use crate::bls24_509::scalar::tests::order;
-    use crate::bls24_509::SEED_ABS;
+    use crate::fp::tests::sample_elements;
+    use crate::hash_to_curve::map_to_curve;
+    use crate::natural::Natural;
+    use crate::scalar::tests::order;
+    use crate::SEED_ABS;
 
     /// The definition that [`is_in_subgroup`] is a shorter way to: the order takes the
     /// point to infinity.

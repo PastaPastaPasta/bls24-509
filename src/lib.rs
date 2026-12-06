@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! Verification of BLS signatures on the pairing curve BLS24-509.
@@ -22,6 +21,12 @@
 //! A message is mapped to G1 by `hash_to_curve` of RFC 9380, with `expand_message_xmd`
 //! over SHA-384 and the Shallue-van de Woestijne map, under [`SIG_DST`] for a signature and
 //! [`POP_DST`] for a proof of possession.
+
+#![cfg_attr(not(test), no_std)]
+
+extern crate alloc;
+
+use alloc::vec::Vec;
 
 use thiserror::Error as ThisError;
 

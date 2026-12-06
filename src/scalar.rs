@@ -1,7 +1,6 @@
 //
-// This file is a part of rust-dashcore.
-// SPDX-License-Identifier: CC0-1.0
-// See the accompanying file LICENSE or https://creativecommons.org/publicdomain/zero/1.0
+// SPDX-License-Identifier: MIT
+// See the accompanying file LICENSE or https://opensource.org/license/MIT
 //
 
 //! Numbers modulo the group order `r`, for factors that are public: the weights of a
@@ -124,11 +123,11 @@ pub(super) mod tests {
     use core::array;
 
     use super::*;
-    use crate::bls24_509::natural::Natural;
-    use crate::bls24_509::SEED_ABS;
+    use crate::natural::Natural;
+    use crate::SEED_ABS;
 
     /// Returns the group order `r`.
-    pub(in crate::bls24_509) fn order() -> Natural {
+    pub(crate) fn order() -> Natural {
         Natural::from_words(&MODULUS)
     }
 
