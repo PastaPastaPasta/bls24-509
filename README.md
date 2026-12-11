@@ -34,8 +34,8 @@ its `MANIFEST.json` again from the inputs alone, compare the bytes, and require
 the manifest's SHA-256 to be
 `5274d1ef4b1b8fd74890e957624da2c1819323dd2cb27d6406d4a7b553aa02c7`. Format 2
 differs from format 1 (manifest `e7d54e51…`) in the generator of G2, which is
-`[h2](2, y)` with the larger `y`, and in KeyGen, which is over SHA-512; format 1
-keys and the vectors that follow from them do not verify here. The suite and
+`[h2](2, y)` with the larger `y`, and in KeyGen, which is over SHA-512; a
+signature does not verify here under a public key of format 1. The suite and
 `tests/data/differential.json` are written by a reference implementation in
 plain Python integers that shares no code with this crate, and the C++
 BLS24-509 library built on RELIC reproduces the same suite. See

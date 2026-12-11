@@ -15,8 +15,11 @@
 //! signature is a point of G1, the group of order `r` of `y^2 = x^3 + 1` over the base
 //! field, in [`G1_LEN`] bytes. A public key is a point of G2, the group of order `r` of a
 //! twist of that curve over the quartic extension of the base field, in [`G2_LEN`] bytes.
-//! No standard fixes generators for this curve: [`G1Point::generator`] and
-//! [`G2Point::generator`] are those of the `B24_P509` parameters of RELIC 0.8.0.
+//! No standard fixes generators for this curve. [`G1Point::generator`] and
+//! [`G2Point::generator`] follow one rule: the cofactor of the group times the point of
+//! least positive integer abscissa that the cofactor does not take to infinity, with the
+//! larger ordinate (the one whose encoding has the sign bit). That abscissa is 3 for G1,
+//! whose generator is also RELIC 0.8.0's, and 2 for G2.
 //!
 //! A message is mapped to G1 by `hash_to_curve` of RFC 9380, with `expand_message_xmd`
 //! over SHA-384 and the Shallue-van de Woestijne map, under [`SIG_DST`] for a signature and
