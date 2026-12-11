@@ -29,10 +29,13 @@ iOS and bare-metal targets; there is no target-specific code.
 ## Conformance
 
 `tests/data/vectors` is the frozen cross-implementation vector suite
-`bls24-509`, format 1, unchanged. The tests write every file of the suite and
+`bls24-509`, format 2, unchanged. The tests write every file of the suite and
 its `MANIFEST.json` again from the inputs alone, compare the bytes, and require
 the manifest's SHA-256 to be
-`e7d54e5120961304b49433c96fee2a8aaf98f4a96ea23943686ced80f804dd01`. The suite and
+`5274d1ef4b1b8fd74890e957624da2c1819323dd2cb27d6406d4a7b553aa02c7`. Format 2
+differs from format 1 (manifest `e7d54e51…`) in the generator of G2, which is
+`[h2](2, y)` with the larger `y`, and in KeyGen, which is over SHA-512; format 1
+keys and the vectors that follow from them do not verify here. The suite and
 `tests/data/differential.json` are written by a reference implementation in
 plain Python integers that shares no code with this crate, and the C++
 BLS24-509 library built on RELIC reproduces the same suite. See

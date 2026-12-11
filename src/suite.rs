@@ -15,7 +15,7 @@ use std::collections::BTreeSet;
 
 use bitcoin_hashes::hmac::HmacEngine;
 use bitcoin_hashes::{sha256, sha256d};
-use bitcoin_hashes::{sha384, HashEngine as _};
+use bitcoin_hashes::{sha512, HashEngine as _};
 use hex_conservative::DisplayHex;
 use serde_json::Value;
 
@@ -29,7 +29,7 @@ use super::*;
 const MANIFEST: &str = include_str!("../tests/data/vectors/MANIFEST.json");
 
 /// The SHA-256 of `MANIFEST.json` of the frozen suite.
-const MANIFEST_SHA256: &str = "e7d54e5120961304b49433c96fee2a8aaf98f4a96ea23943686ced80f804dd01";
+const MANIFEST_SHA256: &str = "5274d1ef4b1b8fd74890e957624da2c1819323dd2cb27d6406d4a7b553aa02c7";
 
 const FILES: [(&str, &str); 7] = [
     ("curve.json", include_str!("../tests/data/vectors/curve.json")),
@@ -382,25 +382,25 @@ fn evaluate(coefficients: &[Natural], x: &Natural) -> Natural {
     coefficients.iter().rev().fold(Natural::from(0), |sum, c| mod_order(&(&(&sum * x) + c)))
 }
 
-fn hmac_sha384(key: &[u8], parts: &[&[u8]]) -> Vec<u8> {
-    let mut engine = HmacEngine::<sha384::HashEngine>::new(key);
+fn hmac_sha512(key: &[u8], parts: &[&[u8]]) -> Vec<u8> {
+    let mut engine = HmacEngine::<sha512::HashEngine>::new(key);
     for part in parts {
         engine.input(part);
     }
     engine.finalize().as_ref().to_vec()
 }
 
-/// KeyGen of the IETF BLS signature draft with SHA-384, `L = 77` and an empty `key_info`.
+/// KeyGen of the IETF BLS signature draft with SHA-512, `L = 77` and an empty `key_info`.
 /// Returns the secret and the salt, PRK and OKM of the round that gave it.
 fn key_gen(seed: &[u8]) -> (Natural, [Vec<u8>; 3]) {
     let mut salt = b"BLS-SIG-KEYGEN-SALT-".to_vec();
     loop {
-        salt = sha384::Hash::hash(&salt).to_byte_array().to_vec();
-        let prk = hmac_sha384(&salt, &[seed, &[0]]);
+        salt = sha512::Hash::hash(&salt).to_byte_array().to_vec();
+        let prk = hmac_sha512(&salt, &[seed, &[0]]);
         let mut okm = Vec::new();
         let mut block = Vec::new();
         for counter in 1..=2 {
-            block = hmac_sha384(&prk, &[&block, &[0, 77], &[counter]]);
+            block = hmac_sha512(&prk, &[&block, &[0, 77], &[counter]]);
             okm.extend_from_slice(&block);
         }
         okm.truncate(77);
@@ -765,7 +765,7 @@ fn suite_and_manifest_are_written_again_byte_for_byte() {
     }
     let written = object(vec![
         ("suite", s("bls24-509")),
-        ("format", Json::Number("1".to_owned())),
+        ("format", Json::Number("2".to_owned())),
         ("generator", manifest.field("generator").clone()),
         ("generator_sha256", manifest.field("generator_sha256").clone()),
         ("reasons", manifest.field("reasons").clone()),
